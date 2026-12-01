@@ -39,22 +39,25 @@ function extractTableData(html: string): string[][]
 function createGrid(dataRows: string[][]): string[][]
 {
     // Find the highest grid coordinates for x and y.
-    let maxXPosition = 0;
-    let maxYPosition = 0;
+    let maxX = 0;
+    let maxY = 0;
 
     for (const [x, , y] of dataRows)
     {
-        maxXPosition = Math.max(maxXPosition, Number(x));
-        maxYPosition = Math.max(maxYPosition, Number(y));
+        maxX = Math.max(maxX, Number(x));
+        maxY = Math.max(maxY, Number(y));
     }
 
     // Initialise the grid.
-    const grid: string[][] = Array.from({ length: maxYPosition + 1 },() => Array(maxXPosition + 1).fill(" "));
+    const grid: string[][] = Array.from(
+        { length: maxY + 1 },
+        () => Array(maxX + 1).fill(" ")
+    );
 
     for (const [x, characterToPrint, y] of dataRows)
     {
         // (0, 0) is bottom-left
-        grid[maxYPosition - Number(y)][Number(x)] = characterToPrint;
+        grid[maxY - Number(y)][Number(x)] = characterToPrint;
     }
 
     return grid;
