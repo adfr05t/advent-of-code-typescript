@@ -21,3 +21,4 @@
 76
 
 Part 1 answer: 186276
+Part 2 answer: 193050
