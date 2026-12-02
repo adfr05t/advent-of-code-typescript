@@ -4,7 +4,7 @@ const filePath = "src/2026/day-01/input.txt";
 const input = readFileSync(filePath, "utf-8");
 
 const solution = solvePuzzle(input);
-console.log("Part 1 answer:", solution);
+console.log("Part 2 answer:", solution);
 
 function solvePuzzle(input: string): number
 {
